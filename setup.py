@@ -1,7 +1,7 @@
 from setuptools import setup, find_packages
 import sys, os
 
-version = '6.8.2b'
+version = '6.8.2'
 
 entry_points = {
     'ckan.plugins': [
