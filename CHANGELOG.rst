@@ -2,6 +2,30 @@
 更新日誌
 --------
 
+v6.8.2 2026-12-23
+=================
+
+升級指引：
+ * 請更新 CKAN 設定檔
+
+   .. code-block:: ini
+      :caption: /etc/ckan/default/ckan.ini
+
+      ## Plugins Settings
+
+      ckan.plugins = (...) datapackager login_throttle citation (...)
+
+      ## Login Throttle Settings
+
+      ckanext.login_throttle.brute_force_key = user_name
+      ckanext.login_throttle.login_max_count = 5
+
+注意事項：
+ * 此版本需搭配最新版 `ckanext-login-throttle <https://github.com/depositar/ckanext-login-throttle>`_ 使用。
+
+更新內容：
+ * 新增：帳戶鎖定機制：帳號登入失敗達五次後，十五分鐘內不允許該帳號繼續嘗試登入。
+
 v6.8.1 2026-09-09
 =================
 

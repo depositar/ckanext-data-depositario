@@ -2,6 +2,30 @@
 Changelog
 ---------
 
+v6.8.2 2026-12-23
+=================
+
+Migration notes:
+ * Please update your CKAN config file
+
+   .. code-block:: ini
+      :caption: /etc/ckan/default/ckan.ini
+
+      ## Plugins Settings
+
+      ckan.plugins = (...) datapackager login_throttle citation (...)
+
+      ## Login Throttle Settings
+
+      ckanext.login_throttle.brute_force_key = user_name
+      ckanext.login_throttle.login_max_count = 5
+
+Notice:
+ * This version requires the latest `ckanext-login-throttle <https://github.com/depositar/ckanext-login-throttle>`_.
+
+Changes:
+ * Add: Account Lockout Policy: After five failed login attempts, the account will be barred from further login attempts for 15 minutes.
+
 v6.8.1 2026-09-09
 =================
 
